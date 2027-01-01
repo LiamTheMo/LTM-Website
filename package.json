@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:worker": "node scripts/build-worker.mjs",
+    "build:worker": "opennextjs-cloudflare build",
     "start": "next start",
     "lint": "eslint",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.8",
-    "next": "16.3.8",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
@@ -27,12 +27,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
-    "eslint-config-next": "16.3.8",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
-    "typescript": "^7",
-    "wrangler": "4.147.0"
+    "typescript": "^6.0.3",
+    "wrangler": "4.177.0"
   },
   "overrides": {
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "ws": "8.23.4"
   }
 }

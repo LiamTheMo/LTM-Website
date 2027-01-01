@@ -1,260 +1,30 @@
 @import "tailwindcss";
 
-/*
-  Phase 1 design system.
-
-  The site is intentionally dark-only. New UI should consume the semantic
-  tokens and shared components below instead of introducing local colours,
-  type scales, container widths, or spacing systems.
-*/
-@theme {
-  /* Core palette */
-  --color-bg: #0b0a0a;
-  --color-surface: #141212;
-  --color-surface-2: #1c1919;
-  --color-border: #2a2626;
-  --color-text: #f5f3f1;
-  --color-text-secondary: #c3beba;
-  --color-text-muted: #a8a19c;
-  --color-accent: #ff6a1a;
-  --color-accent-hover: #ff8340;
-  --color-accent-dim: rgb(255 106 26 / 12%);
-  --color-logo: #f75701;
-
-  /* Status colours */
-  --color-danger: #ff6b6b;
-  --color-danger-dim: rgb(255 107 107 / 14%);
-  --color-success: #56c240;
-
-  /* Legacy artwork colours retained while the old pages are still live. */
-  --color-panel-brown: #3a2008;
-  --color-code-keyword: #ff8f5e;
-  --color-code-string: #d8c98a;
-  --color-code-tag: #9fc9f0;
-  --color-code-attr: #c9b6e8;
-  --color-code-punct: #6f6763;
-  --color-service-automation: #fcc4bf;
-  --color-service-excel: #e1d4a4;
-  --color-service-websites: #ade2ca;
-  --color-service-local: #b8d7ff;
-  --color-service-roblox: #ebc6ec;
-  --color-service-automation-tint: color-mix(in srgb, var(--color-service-automation) 20%, transparent);
-  --color-service-excel-tint: color-mix(in srgb, var(--color-service-excel) 20%, transparent);
-  --color-service-websites-tint: color-mix(in srgb, var(--color-service-websites) 20%, transparent);
-  --color-service-local-tint: color-mix(in srgb, var(--color-service-local) 20%, transparent);
-  --color-service-roblox-tint: color-mix(in srgb, var(--color-service-roblox) 20%, transparent);
-
-  /* Font families */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-
-  /* Semantic typography roles */
-  --text-display: clamp(2.75rem, 2rem + 3vw, 4.5rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.03em;
-
-  --text-page: clamp(2.1rem, 1.7rem + 1.8vw, 3rem);
-  --text-page--line-height: 1.08;
-  --text-page--letter-spacing: -0.02em;
-
-  --text-section: clamp(1.6rem, 1.4rem + 0.8vw, 2rem);
-  --text-section--line-height: 1.18;
-  --text-section--letter-spacing: -0.015em;
-
-  --text-card: 1.25rem;
-  --text-card--line-height: 1.35;
-
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.65;
-
-  --text-body-secondary: 0.9375rem;
-  --text-body-secondary--line-height: 1.6;
-
-  --text-metadata: 0.8125rem;
-  --text-metadata--line-height: 1.45;
-  --text-metadata--letter-spacing: 0.01em;
-
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1.4;
-
-  /* Backward-compatible aliases for pages that will be migrated in later phases. */
-  --text-h1: var(--text-page);
-  --text-h1--line-height: var(--text-page--line-height);
-  --text-h1--letter-spacing: var(--text-page--letter-spacing);
-  --text-h2: var(--text-section);
-  --text-h2--line-height: var(--text-section--line-height);
-  --text-h2--letter-spacing: var(--text-section--letter-spacing);
-  --text-h3: var(--text-card);
-  --text-h3--line-height: var(--text-card--line-height);
-  --text-small: var(--text-body-secondary);
-  --text-small--line-height: var(--text-body-secondary--line-height);
+@theme inline {
+  --color-paper: #f4f1ea;
+  --color-ink: #17130f;
+  --color-muted: #5c554d;
+  /* Deep sunset orange; dark enough for small text on paper. */
+  --color-accent: #b63d0c;
+  --font-sans: var(--font-grotesk), sans-serif;
+  --font-mono: var(--font-plex-mono), monospace;
 }
 
 :root {
-  /* Layout */
-  --layout-max: 72rem;
-  --layout-reading: 44rem;
-  --layout-gutter: 1.25rem;
-
-  /* Spacing rhythm */
-  --space-section: clamp(4rem, 8vw, 6.5rem);
-  --space-section-compact: clamp(2.5rem, 5vw, 4rem);
-  --space-heading-body: 1rem;
-  --space-card: 1.5rem;
-  --space-grid: 1.5rem;
-  --space-inline: 0.625rem;
-
-  /* Shape */
-  --radius-control: 0.75rem;
-  --radius-card: 1rem;
+  color-scheme: light;
 }
 
-@media (min-width: 40rem) {
-  :root {
-    --layout-gutter: 2rem;
-    --space-card: 1.75rem;
-    --space-grid: 2rem;
-  }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
-@layer base {
-  html {
-    color-scheme: dark;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    min-width: 0;
-    overflow-x: clip;
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: var(--text-body--line-height);
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-weight: 600;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 3px;
-  }
-
-  ::selection {
-    background: var(--color-accent-dim);
-    color: var(--color-text);
-  }
-
-  input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus {
-    box-shadow: 0 0 0 1000px var(--color-surface) inset;
-    -webkit-text-fill-color: var(--color-text);
-    caret-color: var(--color-text);
-    transition: background-color 5000s ease-in-out 0s;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-@utility no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-@keyframes skills-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@layer components {
-  .skills-marquee {
-    overflow: hidden;
-    border-block: 1px solid var(--color-border);
-    padding-block: 0.875rem;
-  }
-
-  .skills-marquee-strip {
-    display: flex;
-    width: max-content;
-    animation: skills-marquee 34s linear infinite;
-    will-change: transform;
-  }
-
-  .skills-marquee-track {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 0.75rem;
-    padding-right: 0.75rem;
-  }
-
-  .skills-marquee-item {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 3rem;
-    padding: 0.5rem 0.875rem 0.5rem 0.625rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    color: var(--color-text-secondary);
-    font-size: var(--text-body-secondary);
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .skills-marquee-icon {
-    display: grid;
-    width: 2rem;
-    height: 2rem;
-    flex: none;
-    place-items: center;
-    border-radius: 0.5rem;
-    background: var(--color-accent-dim);
-    color: var(--color-accent);
-  }
-
-  .skills-marquee:hover .skills-marquee-strip,
-  .skills-marquee:focus-visible .skills-marquee-strip {
-    animation-play-state: paused;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skills-marquee {
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-  }
-
-  .skills-marquee-strip {
-    animation: none !important;
-    will-change: auto;
-  }
-
-  .skills-marquee-track[aria-hidden="true"] {
-    display: none;
-  }
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
 }
