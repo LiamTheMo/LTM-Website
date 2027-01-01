@@ -48,7 +48,7 @@ Future editor/CMS development begins on a new minor branch from v4.00
 
 ## Local development
 
-Node.js 22.19 or newer is required (pinned for Cloudflare in `.node-version`).
+Node.js 22.19 or newer is required.
 
 ```bash
 npm install
