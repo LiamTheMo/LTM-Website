@@ -14,7 +14,7 @@ export interface Project {
   stack: string[];
   links?: { label: string; href: string }[];
   shots?: Shot[];
-  /** Shown in place of a screenshot when the code or prompt is the proof. */
+  /** Shown in place of a screenshot when the code is the proof. */
   snippet?: { caption: string; text: string };
 }
 
@@ -111,46 +111,6 @@ ikbd_finish:
     stack: ["React", "TypeScript", "Cloudflare Workers", "D1", "KV", "R2"],
     links: [{ label: "Code", href: "https://github.com/LiamTheMo/HYSB-Bazaar-Tracker" }],
     shots: [shot("bazaar", 1600, 1000, "Bazaar Tracker table of weekly price bands and spreads.")],
-  },
-  {
-    id: "tank-blast",
-    title: "Tank Blast",
-    kind: "Roblox game, in development",
-    description:
-      "A tank-combat roguelite with ricocheting shells, room-based levels, tanks to collect and upgrades each run. Combat is server-authoritative with responsive movement on the client.",
-    stack: ["Luau", "Roblox", "Rojo"],
-    shots: [shot("tank-blast", 1280, 720, "Tank Blast lobby with a tank, a portal and shop buildings.")],
-  },
-  {
-    id: "fuse-factory",
-    title: "Fuse Factory",
-    kind: "Roblox game, in development",
-    description:
-      "Sort the Boomies into the right bins before time runs out. They spawn faster every round, and rare ones drop by weighted odds.",
-    stack: ["Luau", "Roblox"],
-    shots: [shot("fuse-factory", 1536, 1024, "Fuse Factory thumbnail showing how to sort Boomies into bins.")],
-  },
-  {
-    id: "bookin5",
-    title: "Bookin 5",
-    kind: "University project, team of 4",
-    description:
-      "An MCP server that lets an AI assistant find free study rooms at the Mount Royal library and open the booking page. I wrote much of the library client, the booking-time rules and the tests.",
-    stack: ["TypeScript", "Node.js", "MCP"],
-    links: [{ label: "Code", href: "https://github.com/LiamTheMo/COMP-2633-Bookin5" }],
-    snippet: {
-      caption: "What you ask it",
-      text: "Find a room for 4 people tomorrow\nbetween 1 and 5 pm for 2 hours,\nthen open it.",
-    },
-  },
-  {
-    id: "sales-parser",
-    title: "Restaurant Sales Parser",
-    kind: "Automation",
-    description:
-      "Turns long server-performance PDF reports into a readable weekly summary.",
-    stack: ["Python"],
-    shots: [shot("sales-parser", 1536, 1024, "Diagram of a PDF sales report being parsed into a summary table.")],
   },
   {
     id: "orangecheasy",
