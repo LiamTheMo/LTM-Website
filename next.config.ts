@@ -14,17 +14,21 @@ const securityHeaders = [
   },
 ];
 
+// The site is one page now; old URLs that were shared or indexed land on it.
+const retiredRoutes = [
+  "/about",
+  "/contact",
+  "/experience",
+  "/resume",
+  "/projects",
+  "/projects/:slug",
+  "/portfolio",
+  "/portfolio/:slug",
+  "/services/:slug",
+];
+
 const nextConfig: NextConfig = {
   images: {
-    // The Bazaar screenshot comes from the owner's public repository.
-    // Keep the allowlist exact so other external images cannot be proxied.
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "raw.githubusercontent.com",
-        pathname: "/LiamTheMo/HYSB-Bazaar-Tracker/main/shots/**",
-      },
-    ],
     formats: ["image/avif", "image/webp"],
   },
   async headers() {
@@ -35,29 +39,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-
-  // Keep legacy URLs useful while standardizing the public information
-  // architecture around the developer portfolio. The portfolio detail
-  // redirect only matches one path segment, so image assets under
-  // /portfolio/<slug>/* remain untouched.
   async redirects() {
-    return [
-      {
-        source: "/portfolio",
-        destination: "/projects",
-        permanent: true,
-      },
-      {
-        source: "/portfolio/:slug",
-        destination: "/projects/:slug",
-        permanent: true,
-      },
-      {
-        source: "/services/:slug",
-        destination: "/contact?topic=:slug",
-        permanent: true,
-      },
-    ];
+    return retiredRoutes.map((source) => ({ source, destination: "/", permanent: true }));
   },
 
   // Codespaces serves the dev server through a forwarded *.app.github.dev

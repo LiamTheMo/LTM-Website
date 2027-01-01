@@ -16,30 +16,19 @@ These instructions apply to all automated coding work in this repository.
 
 `LTM-Website` is Liam Mo's personal portfolio at `liamthemo.com`.
 
-The launched site is a personal **Fullstack Developer** portfolio centered on:
-
-- profile identity and contact links
-- featured software/game/automation projects
-- professional experience
-- tools, languages, and technologies
-- education
-- interests outside technology
-- GitHub activity
-- a concise Work With Me/contact area
-
-The redesign specification lives in `docs/portfolio-revamp/`.
+It is one page that shows proof of work: a numbered list of projects with real screenshots or code, then short experience and education lists and contact links. No filler sections, skill marquees or marketing copy. It does not list itself as a project.
 
 ## 2. Source-of-truth order
 
 When instructions conflict, follow this order:
 
 1. The user's current explicit request.
-2. The phase document for the phase being implemented.
-3. `docs/portfolio-revamp/README.md`.
-4. `README.md`.
-5. Existing implementation patterns where they do not conflict with the above.
+2. This file and `README.md`.
+3. Existing implementation patterns.
 
-`CLAUDE.md`, `DEPLOYMENT.md`, `TODO.md`, and old `*-mockup.png` files are intentionally retired and must not be recreated or treated as specifications. The future passkey-protected visual CMS/editor roadmap lives under `docs/v4.00/` and becomes authoritative only when v4.00 work begins.
+Do not invent outcomes, metrics or authorship. Team projects must say they are team projects.
+
+The future passkey-protected visual CMS/editor roadmap lives under `docs/v4.00/` and becomes authoritative only when v4.00 work begins.
 
 ## 3. Branching and versioning — mandatory
 
@@ -68,24 +57,9 @@ Use clear minor branch names such as:
 
 Do not implement phase work directly on `main`. After a change is complete, validated, and merged into the active version branch, release that version branch to `main` for production visual verification unless the user explicitly says not to release it.
 
-### Phase version mapping
+### Versions
 
-`v2.00` is the immutable pre-revamp snapshot.
-
-Each redesign phase increments the version by `0.01`:
-
-- Phase 1 → `v2.01`
-- Phase 2 → `v2.02`
-- Phase 3 → `v2.03`
-- Phase 4 → `v2.04`
-- Phase 5 → `v2.05`
-- Phase 6 → `v2.06`
-- Phase 7 → `v2.07`
-- Phase 8 → `v2.08`
-- Phase 9 → `v2.09`
-- Launch/page hardening → `v2.10`–`v2.12`
-
-`v2.00` remains immutable. The completed portfolio revamp is intended to be frozen as `v3.00`; the passkey-protected visual CMS/editor is planned for `v4.00`. New work must still use a minor branch from the active version branch before merge.
+`v2.00` and `v3.03` are snapshots of earlier designs; do not change them. The one-page redesign starts at `v3.04`. The passkey-protected visual CMS/editor is planned for `v4.00`.
 
 ## 4. Deployment ownership — mandatory
 
@@ -113,51 +87,24 @@ Production deployment is owned by Cloudflare's automatic Git integration.
 
 Production deployment is managed by Cloudflare's automatic Git integration. Do not add GitHub Actions deployment steps.
 
-## 5. Phase workflow
+## 5. Workflow
 
-Before implementing a phase:
-
-1. Read `docs/portfolio-revamp/README.md`.
-2. Read the matching `PHASE-XX-*.md` document.
-3. Audit the current code against that phase's requirements.
-4. Implement in small, modular pieces.
-5. Run an audit → implement/fix → validate loop until automated checks pass and only genuinely manual validation remains.
-6. Report what is complete, what still requires manual validation, and what is not implemented.
-
-Do not silently expand a phase into future-phase scope unless required to keep the codebase coherent.
+Make the change, validate it, and report what still needs manual checking.
 
 ## 6. Architecture and code quality
 
-Prefer modular code that is:
+Content belongs in `src/data/`, UI in `src/components/`. Add a project by editing data, not markup.
 
-- readable
-- reusable
-- easy to extend
-- data-driven where practical
+## 7. Design rules
 
-Keep route files focused on composition and route concerns. Reusable UI belongs in `src/components/`; structured portfolio content belongs in `src/data/`; shared logic belongs in `src/lib/`.
-
-Avoid duplicating project, experience, skill, or education content directly across multiple pages when one shared data source can serve them.
-
-Use TypeScript types for shared content models and API boundaries.
-
-## 7. Design-system rules
-
-Phase 1 establishes the visual foundation for the entire redesign. After that foundation exists, do not bypass it with one-off styling.
-
-- Reuse shared typography, color, spacing, radius, border, and layout tokens.
-- Avoid arbitrary hard-coded colors when a design token exists.
-- Keep section widths and vertical rhythm consistent.
-- Reuse button/link/card primitives instead of recreating visually similar controls per section.
-- Keep icon sizing and alignment consistent.
-- Maintain responsive behavior from mobile through desktop.
-- Respect `prefers-reduced-motion` for non-essential animation.
-
-The homepage should read as one cohesive portfolio, not a collection of independently styled sections.
+- Light paper background, near-black ink, deep sunset orange accent. Tokens are in `src/app/globals.css`; use them instead of raw colours.
+- Schibsted Grotesk for text, IBM Plex Mono for labels and code.
+- Heavy horizontal rules between rows; no rounded cards, gradients or decorative animation.
+- Screenshots must be real captures or the project's own art, never mock-ups presented as gameplay.
 
 ## 8. Accessibility
 
-Every phase must preserve or improve accessibility.
+Every change must preserve or improve accessibility.
 
 At minimum:
 
@@ -227,7 +174,6 @@ Also manually review, when relevant:
 - external links
 - route redirects
 - images and alt text
-- live data fallbacks
 
 Do not describe a phase as fully complete when manual validation remains; list it explicitly.
 

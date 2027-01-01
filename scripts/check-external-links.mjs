@@ -3,12 +3,13 @@
  * user data. CI tests internal file/routes separately to avoid network flakiness.
  */
 import { projects } from "../src/data/projects.ts";
-import { socialLinks } from "../src/data/social.ts";
+import { links } from "../src/data/contact.ts";
 
-const urls = [...new Set([
-  ...projects.flatMap((item) => [item.sourceUrl, item.externalLink?.href]),
-  ...socialLinks.filter((item) => item.external).map((item) => item.href),
-].filter(Boolean))];
+const urls = [...new Set(
+  [...projects.flatMap((item) => item.links ?? []), ...links]
+    .map((link) => link.href)
+    .filter((href) => href.startsWith("https:")),
+)];
 
 let broken = 0;
 let unverified = 0;
