@@ -48,6 +48,13 @@ jobs:
       - name: Build OpenNext worker
         run: npm run build:worker
 
+      # A Worker can build cleanly and still crash on every request, so load the page in it.
+      - name: Smoke test the Worker
+        run: |
+          npx wrangler dev --port 8787 &
+          curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-connrefused http://localhost:8787/ > /dev/null
+          kill %1
+
       # Run after the build because Next.js generates route types during build.
       - name: Typecheck
         run: npx tsc --noEmit
