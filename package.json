@@ -16,7 +16,7 @@
     "check:links:remote": "node --experimental-strip-types scripts/check-external-links.mjs"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "1.20.8",
+    "@opennextjs/cloudflare": "1.21.2",
     "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0"
